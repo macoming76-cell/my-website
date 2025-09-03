@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INVENTORY SHEET</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap');
+    html, body {
+      background: linear-gradient(135deg, #fbc2eb 0%, #fcd34d 100%), radial-gradient(circle at 60% 20%, #fbcfe8 0%, #f472b6 40%, #fcd34d 70%, #a7f3d0 100%);
+      background-blend-mode: screen;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    button, select {
+      transition: box-shadow 0.2s, background 0.2s, color 0.2s;
+      box-shadow: 0 2px 8px #fcd34d44;
+    }
+    button:hover, select:hover {
+      box-shadow: 0 4px 16px #fcd34d88;
+      filter: brightness(1.12);
+    }
+    .inventory-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      font-size: 3rem;
+      background: linear-gradient(90deg, #f472b6 0%, #fcd34d 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 2px 2px 12px #fbcfe8;
+    }
+    .logo-miss-topgrade {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 0.5rem;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fffbe6;
+      box-shadow: 0 2px 16px #fcd34d33;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #fcd34d;
+      background: #fff;
+      font-size: 15px;
+      padding: 8px 6px;
+    }
+    th {
+      background: linear-gradient(90deg, #f472b6 0%, #fcd34d 100%);
+      color: #fff;
+      font-weight: bold;
+      border-bottom: 2px solid #fcd34d;
+      text-shadow: 1px 1px 6px #fbcfe8;
+    }
+    .category-bar {
+      background: linear-gradient(90deg, #f472b6 0%, #fcd34d 100%);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 8px 16px;
+      margin-bottom: 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px #fcd34d44;
+    }
+    .actions-cell {
+      background: #fff;
+      border: none;
+    }
+    input[type="text"], input[type="number"] {
+      background: #fffbe6;
+      border: 1px solid #fcd34d;
+      font-size: 15px;
+      padding: 4px 6px;
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 4px;
+    }
+    input[readonly] {
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="max-w-full mx-auto py-8">
+    <div class="text-center mb-2">
+      <span class="inventory-title block">Miss Topgrade Inventory Sheet</span>
+    </div>
+    <div class="flex items-center gap-4 mb-4">
+      <div>
+        <label class="font-semibold mr-2">Category:</label>
+        <select id="categorySelect" class="border rounded px-2 py-1">
+          <option value="Perfumes">Perfumes</option>
+          <option value="Watch">Watch</option>
+          <option value="Dishwashing Liquids">Dishwashing Liquids</option>
+          <option value="Beauty Products">Beauty Products</option>
+          <option value="Abroad Box">Abroad Box</option>
+          <option value="Bag">Bag</option>
+        </select>
+      </div>
+      <div class="category-bar" id="categoryBar">CATEGORY (Perfumes)</div>
+      <label class="font-semibold">Date: <input type="date" id="sheetDate" class="border rounded px-2 py-1 ml-2" /></label>
+
+
+  <button onclick="newSheet()" class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">New Sheet</button>
+  <a href="dashboard.html" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-800">Dashboard</a>
+    </div>
+  <div id="yesterdaySummary" class="mb-4"></div>
+  <div>
+      <table class="min-w-full border border-gray-300">
+        <thead>
+          <tr class="bg-gray-100 text-xs md:text-sm">
+            <th class="border px-2 py-2">DATE</th>
+            <th class="border px-2 py-2">PRODUCT DESCRIPTION</th>
+             <th class="border px-2 py-2">STOCK IN</th>
+            <th class="border px-2 py-2">DATE</th>
+            <th class="border px-2 py-2">PRODUCT DESCRIPTION</th>
+            <th class="border px-2 py-2">QUANTITY</th>
+            <th class="border px-2 py-2">DATE</th>
+            <th class="border px-2 py-2">PRODUCT DESCRIPTION</th>
+            <th class="border px-2 py-2">DEFECT/RETURNED/GIVEAWAY</th>
+            <th class="border px-2 py-2">BALANCE STOCK</th>
+            <th class="border px-2 py-2">DATE</th>
+            <th class="border px-2 py-2">DISPLAY</th>
+            <th class="border px-2 py-2">STORAGE</th>
+            <th class="border px-2 py-2">ACTIONS</th>
+          </tr>
+        </thead>
+          <tbody id="sheetBody">
+            <!-- Rows will be generated by JS -->
+          </tbody>
+      </table>
+      <div class="flex justify-end mt-2 gap-2">
+        <button onclick="addRow()" class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-700">Add Row</button>
+        <button onclick="deleteLastRow()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-700">Delete Row</button>
+      </div>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap');
+      html, body {
+        background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%), radial-gradient(circle at 60% 20%, #fbcfe8 0%, #a78bfa 40%, #f472b6 70%, #c4b5fd 100%);
+        background-blend-mode: screen;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        box-sizing: border-box;
+      }
+      button, select {
+        transition: box-shadow 0.2s, background 0.2s, color 0.2s;
+        box-shadow: 0 2px 8px #a78bfa44;
+      }
+      button:hover, select:hover {
+        box-shadow: 0 4px 16px #a78bfa88;
+        filter: brightness(1.08);
+      }
+      .inventory-title {
+        font-family: 'Montserrat', Arial, sans-serif;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        font-size: 3rem;
+        background: linear-gradient(90deg, #a78bfa 0%, #f472b6 50%, #c4b5fd 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 2px 2px 8px #fbcfe8;
+      }
+      .logo-miss-topgrade {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+      .logo-img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        margin-bottom: 0.5rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th, td {
+        border: 1px solid #d1d5db;
+        background: #fff;
+        font-size: 13px;
+        padding: 6px 4px;
+      }
+      th {
+        background: #fff;
+        color: #222;
+        font-weight: bold;
+        border-bottom: 2px solid #222;
+      }
+      .category-bar {
+        background: #6d28d9;
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: bold;
+        padding: 8px 16px;
+        margin-bottom: 0;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px #c4b5fd44;
+      }
+      .actions-cell {
+        background: #fff;
+        border: none;
+      }
+      input[type="text"], input[type="number"] {
+        background: #fff;
+        border: 1px solid #d1d5db;
+        font-size: 13px;
+        padding: 2px 4px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      input[readonly] {
+        background: #f3f4f6;
+      }
+    </style>
+  </div>
+
+<script>
+  // Sheet logic
+  let currentDate = '';
+  let sheetRows = 10; // default number of rows
+
+  function getSheetKey(date) {
+    const category = document.getElementById('categorySelect').value;
+    return 'inventory_sheet_' + category + '_' + date;
+  }
+
+  function loadSheet() {
+    fetch('fetch_inventory.php')
+      .then(res => res.json())
+      .then(rows => {
+        renderSheet(rows);
+      });
+  }
+
+  function showYesterdaySummary(date) {
+    const summaryDiv = document.getElementById('yesterdaySummary');
+    let yesterday = new Date(date);
+    yesterday.setDate(yesterday.getDate() - 1);
+    let yDate = yesterday.toISOString().slice(0,10);
+    let yData = localStorage.getItem(getSheetKey(yDate));
+    if (!yData) {
+      summaryDiv.innerHTML = '<div class="text-sm text-gray-500">No sales data for yesterday (' + yDate + ').</div>';
+      return;
+    }
+    let yRows = JSON.parse(yData);
+    let sales = yRows.map(row => ({
+      product: row[1],
+      sold: row[5]
+    })).filter(r => r.product || r.sold);
+    let html = '<div class="bg-gray-50 border border-gray-200 p-2 rounded"><b>Yesterday (' + yDate + ') Sales:</b><ul>';
+    if (sales.length === 0) {
+      html += '<li class="text-gray-500">No sales recorded.</li>';
+    } else {
+      sales.forEach(s => {
+        html += '<li>' + (s.product ? s.product : '<i>Unnamed</i>') + ': <b>' + (s.sold ? s.sold : '0') + '</b></li>';
+      });
+    }
+    html += '</ul></div>';
+    summaryDiv.innerHTML = html;
+  }
+
+  function saveSheet(rows) {
+    localStorage.setItem(getSheetKey(currentDate), JSON.stringify(rows));
+  }
+
+  function renderSheet(rows) {
+    const tbody = document.getElementById('sheetBody');
+    tbody.innerHTML = '';
+    rows.forEach((row, idx) => {
+      const rowNum = idx + 1;
+      const tr = document.createElement('tr');
+      tr.id = 'row_' + rowNum;
+      let tds = '';
+      for (let i = 0; i < 13; i++) {
+        let type = (i === 2 || i === 5 || i === 9) ? 'number' : 'text';
+        let id = '';
+        if (i === 2) id = `id="qty_start_${rowNum}" oninput="setBalance(${rowNum}); persistInput(${rowNum}, ${i})"`;
+        if (i === 5) id = `id="qty_sold_${rowNum}" oninput="deductQuantity(${rowNum}); persistInput(${rowNum}, ${i})"`;
+        if (i === 9) id = `id="balance_${rowNum}" oninput="persistInput(${rowNum}, ${i})"`;
+        tds += `<td class="border px-2 py-2"><input type="${type}" value="${row[i] || ''}" class="w-full px-1 py-1 border rounded" ${id} oninput="persistInput(${rowNum}, ${i})"></td>`;
+      }
+      tds += `<td class="border px-2 py-2 flex gap-2 justify-center">
+        <button onclick="editRow(${rowNum})" title="Edit" class="p-1 text-blue-600 hover:text-blue-800">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5h2M12 7v10m-6 4h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+        </button>
+        <button onclick="saveRow(${rowNum})" title="Save" class="p-1 text-green-600 hover:text-green-800">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+        </button>
+        <button onclick="deleteRow(${rowNum})" title="Delete" class="p-1 text-red-600 hover:text-red-800">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </td>`;
+      tr.innerHTML = tds;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function addRow() {
+    const tbody = document.getElementById('sheetBody');
+    let rowCount = tbody.children.length;
+    let newRow = Array(13).fill('');
+    let rows = [];
+    for (let i = 0; i < rowCount; i++) {
+      let inputs = tbody.children[i].querySelectorAll('input');
+      let rowData = [];
+      inputs.forEach(input => rowData.push(input.value));
+      rows.push(rowData);
+    }
+    rows.push(newRow);
+    renderSheet(rows);
+  }
+
+  function deleteLastRow() {
+    const tbody = document.getElementById('sheetBody');
+    let rowCount = tbody.children.length;
+    if (rowCount > 1) {
+      let rows = [];
+      for (let i = 0; i < rowCount - 1; i++) {
+        let inputs = tbody.children[i].querySelectorAll('input');
+        let rowData = [];
+        inputs.forEach(input => rowData.push(input.value));
+        rows.push(rowData);
+      }
+      renderSheet(rows);
+    } else {
+      alert('Cannot delete the last row.');
+    }
+  }
+
+  function setBalance(row) {
+    var qtyStart = parseInt(document.getElementById('qty_start_' + row).value) || 0;
+    document.getElementById('balance_' + row).value = qtyStart;
+  }
+
+  function deductQuantity(row) {
+    var qtyStartInput = document.getElementById('qty_start_' + row);
+    var qtySoldInput = document.getElementById('qty_sold_' + row);
+    var balanceInput = document.getElementById('balance_' + row);
+    var qtyStart = parseInt(qtyStartInput.value) || 0;
+    var qtySold = parseInt(qtySoldInput.value) || 0;
+    var newQty = qtyStart - qtySold;
+    if (!isNaN(newQty) && newQty >= 0) {
+      qtyStartInput.value = newQty;
+    }
+    // Balance stock never changes after first input
+    // balanceInput.value remains as originally set
+  }
+
+  // Replace saveRow to use PHP backend
+  function saveRow(row) {
+    let rowElements = document.querySelectorAll('#sheetBody tr');
+    let tr = rowElements[row - 1];
+    if (!tr) return;
+    let inputs = tr.querySelectorAll('input');
+    let rowData = [];
+    inputs.forEach(input => rowData.push(input.value));
+    fetch('add_inventory.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(rowData)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        alert('Row saved!');
+        window.location.href = 'dashboard.html';
+      } else {
+        alert('Error saving row: ' + (data.message || 'Unknown error'));
+      }
+    });
+  }
+
+  // Initialize with today
+  window.onload = function() {
+    let today = new Date().toISOString().slice(0,10);
+    document.getElementById('sheetDate').value = today;
+    // Set initial category bar text
+    let initialCategory = document.getElementById('categorySelect').value;
+    document.getElementById('categoryBar').textContent = 'CATEGORY (' + initialCategory + ')';
+    loadSheet(today);
+    document.getElementById('sheetDate').addEventListener('change', function() {
+      loadSheet(this.value);
+    });
+    document.getElementById('categorySelect').addEventListener('change', function() {
+      document.getElementById('categoryBar').textContent = 'CATEGORY (' + this.value + ')';
+      loadSheet(document.getElementById('sheetDate').value);
+    });
+  };
+</script>
+  </body>
+</html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INVENTORY SHEET</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap');
+    body {
+      background: #fff;
+    }
+    .inventory-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      font-size: 3rem;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-size: 13px;
+      padding: 6px 4px;
+    }
+    th {
+      background: #fff;
+      color: #222;
+      font-weight: bold;
+      border-bottom: 2px solid #222;
+    }
+    .category-bar {
+      background: #111;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 8px 16px;
+      margin-bottom: 0;
+    }
+    .actions-cell {
+      background: #fff;
+      border: none;
+    }
+    input[type="text"], input[type="number"] {
+      background: #fff;
+      border: 1px solid #d1d5db;
+      font-size: 13px;
+      padding: 2px 4px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    input[readonly] {
+      background: #f3f4f6;
+    }
+  </style>
+</head>
